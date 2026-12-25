@@ -176,3 +176,47 @@ main, .content, .page, .layout, .wrapper, .container,
   background-image: none !important;
   box-shadow: none !important;
 }
+/* === ХОЛОДНАЯ ВОЙНА v6: СПЛОШНАЯ замкнутая рамка графа вместо уголков === */
+
+/* 1. Ловим карточку графа СТРУКТУРНО: любой блок, внутри которого холст
+      (canvas/svg), но НЕ каркас страницы. Рисуем ОДНУ сплошную рамку. */
+:not(body):not(html):not(head):not(main):not(.layout):not(.page):not(.content)
+:not(.wrapper):not(.container):not(.app):not(#app):not(#root):not(.site)
+:not(.note):not(.note-content):not(.markdown-preview-view):not(.right-column)
+:not(.sidebar):not(.toc):not(.backlinks):not(.links):not(.related):has(canvas),
+:not(body):not(html):not(main):not(.layout):not(.content):has(> canvas),
+.graph-container:has(canvas), .graph-card:has(canvas), .graph-wrapper:has(canvas),
+.dg-graph:has(canvas), .note-graph:has(canvas), .interactive-graph:has(canvas),
+#graph:has(canvas), .graph:has(canvas) {
+  border: 1px solid var(--green-dim) !important;
+  border-radius: 12px !important;
+  background: var(--panel) !important;
+  padding: 10px !important;
+  overflow: hidden !important;     /* холст уже 100% (v5) — углы чистые, ничего не режет */
+  box-shadow: none !important;
+  outline: none !important;
+  position: relative !important;
+}
+
+/* 2. Гасим «уголки-скобки» темы — источник разрывов по сторонам. */
+[class*="graph"]::before, [class*="graph"]::after,
+[class*="frame"]::before, [class*="frame"]::after,
+[class*="corner"]::before, [class*="corner"]::after,
+[class*="bracket"]::before, [class*="bracket"]::after {
+  content: none !important;
+  border: none !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+[class*="corner"], [class*="bracket"] { display: none !important; }
+
+/* 3. Холст вписываем в новую рамку с полями — точки не липнут к линии. */
+:has(> canvas) canvas, .graph-container canvas, .graph canvas, #graph canvas,
+:has(> svg) svg, .graph-container svg, .graph svg, #graph svg {
+  width: 100% !important;
+  height: 100% !important;
+  display: block !important;
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
