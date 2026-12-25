@@ -60,3 +60,63 @@ body, .content, .note-content, .markdown-preview-view { color: var(--text) !impo
 ::-webkit-scrollbar { width:10px; }
 ::-webkit-scrollbar-track { background:#050505; }
 ::-webkit-scrollbar-thumb { background:#1e2a1e; border-radius:5px; }
+/* === ХОЛОДНАЯ ВОЙНА v4: ровные обводки карточек без разрывов === */
+
+/* A. Карточкам правой панели — ОДНА сплошная скруглённая рамка.
+      overflow:hidden не даёт внутренним линиям/теням вылезать за угол. */
+.graph-container, .backlinks, .links, .related, .toc,
+.note-graph, .page-info, .right-column, .sidebar-right {
+  border: 1px solid var(--border) !important;
+  border-radius: 12px !important;
+  overflow: hidden !important;
+  box-shadow: none !important;   /* глушим прямоугольную тень-артефакт */
+  outline: none !important;      /* глушим прямоугольный outline */
+  background: var(--panel) !important;
+  margin-bottom: 14px !important;/* ровный зазор МЕЖДУ карточками */
+}
+
+/* B. ГЛАВНЫЙ убийца пятен: всем ВНУТРЕННИМ элементам карточек
+      возвращаем прозрачность и снимаем любые рамки/тени.
+      Специфичность "класс + тег" перекрывает дробовик v3 (просто тег). */
+.graph-container div, .graph-container span, .graph-container ul,
+.graph-container ol, .graph-container li, .graph-container p, .graph-container a,
+.backlinks  div, .backlinks  span, .backlinks  ul, .backlinks  ol,
+.backlinks  li, .backlinks  p,  .backlinks  a,
+.links      div, .links      span, .links ul, .links li, .links p, .links a,
+.related    div, .related    span, .related ul, .related li,
+.toc        div, .toc        span, .toc ul, .toc li {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+/* C. Заголовок секции внутри карточки: только внутренняя нижняя линия
+      через padding, без боковых/верхних рамок => нет двойных стыков. */
+.graph-container h1, .graph-container h2, .graph-container h3,
+.backlinks h1, .backlinks h2, .backlinks h3,
+.links h3, .related h3, .toc h3, .section-title, .backlinks-title {
+  border: none !important;
+  border-bottom: 1px solid var(--border) !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
+  padding: 10px 14px !important;
+  background: transparent !important;
+}
+
+/* D. Холст графа внутри карточки — без своей рамки (рамка одна, внешняя). */
+.graph-container canvas, .graph-container svg, .graph-container iframe,
+.note-graph canvas, .note-graph svg, #graph-canvas {
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  outline: none !important;
+  background: transparent !important;
+}
+
+/* E. Списки ссылок внутри карточек — ровные отступы, без лишних рамок. */
+.graph-container ul, .backlinks ul, .links ul, .related ul, .toc ul {
+  border: none !important;
+  margin: 0 !important;
+  padding: 10px 14px 14px !important;
+}
