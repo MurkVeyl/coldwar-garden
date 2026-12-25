@@ -120,3 +120,59 @@ body, .content, .note-content, .markdown-preview-view { color: var(--text) !impo
   margin: 0 !important;
   padding: 10px 14px 14px !important;
 }
+/* === ХОЛОДНАЯ ВОЙНА v5: убираем «обрез» сверху === */
+
+/* 1. Холсту графа разрешаем жить целиком: снимаем обрезку контейнера.
+      Скруглённая рамка при этом ОСТАЁТСЯ (border-radius рисует фон блока,
+      overflow для этого не нужен) — но верхние узлы перестают срезаться. */
+.graph-container, .note-graph, #graph, .graph {
+  overflow: visible !important;
+}
+/* холст вписываем в контейнер на 100%, чтобы он не «переливался» за рамку */
+.graph-container svg, .graph-container canvas,
+.note-graph svg, .note-graph canvas, #graph svg, #graph canvas,
+.graph svg, .graph canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+}
+
+/* 2. Добиваем ВСЕ серые подложки-«обрезки»: иконки, кнопки, картинки,
+      ссылки-чипы, svg-логики — фон прозрачный, рамок/теней нет. */
+img, svg, button, a, input, label, figure, picture,
+.tag, .chip, .badge, .pill, .icon, .icon-button, .graph-controls,
+.graph-controls *, .controls, .controls *, .toolbar, .toolbar * {
+  background: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+/* иконкам контролов возвращаем читаемый цвет (серый -> muted, hover -> green) */
+.graph-controls button, .controls button, .icon-button, button.icon {
+  color: var(--muted) !important;
+}
+.graph-controls button:hover, .controls button:hover,
+.icon-button:hover, button.icon:hover {
+  color: var(--green) !important;
+}
+
+/* 3. Верхняя панель / шапка / липкие бары — если «обрез» это её кромка:
+      чёрный фон, без серых швов, теней и градиентов. */
+header, .topbar, .top-bar, .site-header, .page-header,
+.sticky, .is-sticky, [class*="header"], [class*="topbar"] {
+  background: #050505 !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  border: none !important;
+  border-bottom: 1px solid var(--border) !important;
+}
+
+/* 4. На всякий случай глушим декоративные «шовы»-градиенты по всему каркасу. */
+main, .content, .page, .layout, .wrapper, .container,
+.right-column, .sidebar-right, .toc, .backlinks, .links, .related {
+  background-image: none !important;
+  box-shadow: none !important;
+}
