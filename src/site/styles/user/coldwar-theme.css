@@ -1,5 +1,9 @@
-/* === ХОЛОДНАЯ ВОЙНА: чёрный + кислотный зелёный === */
+/* === ХОЛОДНАЯ ВОЙНА: чёрный + кислотный зелёный (v2) === */
+
+/* 1. Переопределяем И наши, И встроенные переменные темы.
+      Именно встроенные (--bg2/--surface/--card...) дают ту самую серую полосу. */
 :root {
+  /* наши имена */
   --bg: #050505;
   --panel: #0b0f0b;
   --text: #cfd8cf;
@@ -7,30 +11,52 @@
   --green: #3dff6e;
   --green-dim: #21c44f;
   --border: #1d261d;
+
+  /* встроенные переменные digitalgarden -> всё чёрное/тёмное */
+  --bg2: #050505;
+  --bg3: #0b0f0b;
+  --surface: #050505;
+  --surface2: #0b0f0b;
+  --card: #0b0f0b;
+  --elevated: #0b0f0b;
+  --overlay: #0b0f0b;
+  --muted-bg: #0b0f0b;
+  --hover: #10160f;
+  --active: #141c13;
+  --code-bg: #0b0f0b;
+  --table-bg: #0b0f0b;
+  --quote: #0b0f0b;
+  --highlight: #1d261d;
+  --border2: #1d261d;
+
+  /* текстовые/акцентные */
+  --text2: #8a948a;
+  --heading: #3dff6e;
+  --link: #21c44f;
+  --accent: #3dff6e;
 }
 
-html, body {
-  background: var(--bg) !important;
-  color: var(--text) !important;
+/* 2. Блок-страховка: убиваем фон у ВСЕХ возможных левых контейнеров,
+      даже если тема завязана не на переменную, а на хардкод класса. */
+html, body, #app, #root, .app, .layout, .container, .wrapper, .main-layout,
+.sidebar, .sidebar-container, .sidebar-wrapper, .sidebar-inner,
+.nav, .navigation, .navbar, aside, nav,
+.left, .left-pane, .pane, .rail, .drawer, .app-drawer,
+.sidebar-toggle, .toggle-sidebar, .icon-rail, .toolbar, .chrome, .frame {
+  background: #050505 !important;
 }
 
-/* боковая панель, шапка, подвал */
-.sidebar, header, footer, nav, aside {
-  background: var(--bg) !important;
-  border-color: var(--border) !important;
-}
-
-/* заголовки — кислотный зелёный, как в твоём Obsidian */
+/* 3. Заголовки и имя сайта — кислотный зелёный со свечением */
 h1, h2, h3, h4, h5, h6, .site-name, .title {
   color: var(--green) !important;
   text-shadow: 0 0 14px rgba(61, 255, 110, .25);
 }
 
-/* ссылки */
+/* 4. Ссылки */
 a { color: var(--green-dim) !important; }
 a:hover, a:focus { color: var(--green) !important; }
 
-/* панели, callout-блоки «Интересный факт», таблицы, код */
+/* 5. Панели, callout-блоки, таблицы, код — чуть светлее фона, но не серые */
 .callout, blockquote, pre, code, table, th, td,
 .backlinks, .graph-container, .content-footer {
   background: var(--panel) !important;
@@ -38,17 +64,15 @@ a:hover, a:focus { color: var(--green) !important; }
   color: var(--text) !important;
 }
 
-/* поиск в сайдбаре */
+/* 6. Поиск в сайдбаре */
 input, .search-input {
   background: var(--panel) !important;
   color: var(--text) !important;
   border: 1px solid var(--border) !important;
 }
 
-/* выделение текста */
+/* 7. Выделение текста и скроллбар */
 ::selection { background: var(--green); color: #000; }
-
-/* фирменный скроллбар */
 ::-webkit-scrollbar { width: 10px; }
-::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-track { background: #050505; }
 ::-webkit-scrollbar-thumb { background: #1e2a1e; border-radius: 5px; }
