@@ -1,78 +1,62 @@
-/* === ХОЛОДНАЯ ВОЙНА: чёрный + кислотный зелёный (v2) === */
+/* === ХОЛОДНАЯ ВОЙНА v3: дробовик по всем контейнерам === */
 
-/* 1. Переопределяем И наши, И встроенные переменные темы.
-      Именно встроенные (--bg2/--surface/--card...) дают ту самую серую полосу. */
 :root {
-  /* наши имена */
-  --bg: #050505;
-  --panel: #0b0f0b;
-  --text: #cfd8cf;
-  --muted: #8a948a;
-  --green: #3dff6e;
-  --green-dim: #21c44f;
-  --border: #1d261d;
-
-  /* встроенные переменные digitalgarden -> всё чёрное/тёмное */
-  --bg2: #050505;
-  --bg3: #0b0f0b;
-  --surface: #050505;
-  --surface2: #0b0f0b;
-  --card: #0b0f0b;
-  --elevated: #0b0f0b;
-  --overlay: #0b0f0b;
-  --muted-bg: #0b0f0b;
-  --hover: #10160f;
-  --active: #141c13;
-  --code-bg: #0b0f0b;
-  --table-bg: #0b0f0b;
-  --quote: #0b0f0b;
-  --highlight: #1d261d;
-  --border2: #1d261d;
-
-  /* текстовые/акцентные */
-  --text2: #8a948a;
-  --heading: #3dff6e;
-  --link: #21c44f;
-  --accent: #3dff6e;
+  --bg:#050505; --panel:#0b0f0b; --text:#cfd8cf; --muted:#8a948a;
+  --green:#3dff6e; --green-dim:#21c44f; --border:#1d261d;
+  --bg2:#050505; --bg3:#0b0f0b; --surface:#050505; --surface2:#0b0f0b;
+  --card:#0b0f0b; --elevated:#0b0f0b; --overlay:#0b0f0b; --muted-bg:#0b0f0b;
+  --hover:#10160f; --active:#141c13; --code-bg:#0b0f0b; --table-bg:#0b0f0b;
+  --quote:#0b0f0b; --highlight:#1d261d; --border2:#1d261d;
+  --text2:#8a948a; --heading:#3dff6e; --link:#21c44f; --accent:#3dff6e;
 }
 
-/* 2. Блок-страховка: убиваем фон у ВСЕХ возможных левых контейнеров,
-      даже если тема завязана не на переменную, а на хардкод класса. */
-html, body, #app, #root, .app, .layout, .container, .wrapper, .main-layout,
-.sidebar, .sidebar-container, .sidebar-wrapper, .sidebar-inner,
-.nav, .navigation, .navbar, aside, nav,
-.left, .left-pane, .pane, .rail, .drawer, .app-drawer,
-.sidebar-toggle, .toggle-sidebar, .icon-rail, .toolbar, .chrome, .frame {
-  background: #050505 !important;
+/* 1. ДРОБОВИК: любой блок-контейнер -> чёрный. Съедает левую полосу
+      при любом её классе, потому что она почти наверняка div/nav/aside. */
+div, nav, aside, header, footer, section, main, ul, ol, li, span, p {
+  background-color: #050505 !important;
 }
 
-/* 3. Заголовки и имя сайта — кислотный зелёный со свечением */
-h1, h2, h3, h4, h5, h6, .site-name, .title {
-  color: var(--green) !important;
-  text-shadow: 0 0 14px rgba(61, 255, 110, .25);
-}
-
-/* 4. Ссылки */
-a { color: var(--green-dim) !important; }
-a:hover, a:focus { color: var(--green) !important; }
-
-/* 5. Панели, callout-блоки, таблицы, код — чуть светлее фона, но не серые */
-.callout, blockquote, pre, code, table, th, td,
-.backlinks, .graph-container, .content-footer {
-  background: var(--panel) !important;
+/* 2. ПАНЕЛИ защищаем: класс + !important перекрывает тег выше по специфичности,
+      поэтому эти блоки остаются тёплого оттенка panel, а не сливаются с фоном. */
+.callout, blockquote, pre, code, table, th, td, tr,
+.backlinks, .graph-container, .content-footer, .toc, .menu,
+input, textarea, select, button, .search-input, .search-box, .kbd, kbd {
+  background-color: var(--panel) !important;
   border-color: var(--border) !important;
   color: var(--text) !important;
 }
 
-/* 6. Поиск в сайдбаре */
-input, .search-input {
-  background: var(--panel) !important;
-  color: var(--text) !important;
-  border: 1px solid var(--border) !important;
+/* 3. Если полоса оказалась тенью/рамкой/декоративным псевдоэлементом сайдбара: */
+.sidebar, nav, aside, header, .sidebar-wrapper, .sidebar-container {
+  box-shadow: none !important;
+  border: none !important;
+}
+body::before, body::after, html::before, html::after,
+.sidebar::before, .sidebar::after, nav::before, nav::after {
+  display: none !important;
+  background: none !important;
+  box-shadow: none !important;
 }
 
-/* 7. Выделение текста и скроллбар */
-::selection { background: var(--green); color: #000; }
-::-webkit-scrollbar { width: 10px; }
-::-webkit-scrollbar-track { background: #050505; }
-::-webkit-scrollbar-thumb { background: #1e2a1e; border-radius: 5px; }
+/* 4. Фон самого документа и каркаса — чёрный (на всякий случай ещё раз). */
+html, body, #app, #root, .app, .layout, .page, .site, .wrapper {
+  background-color: #050505 !important;
+  background-image: none !important;
+}
+
+/* 5. Заголовки и имя сайта — кислотный зелёный со свечением. */
+h1,h2,h3,h4,h5,h6,.site-name,.title {
+  color: var(--green) !important;
+  text-shadow: 0 0 14px rgba(61,255,110,.25);
+}
+
+/* 6. Ссылки. */
+a { color: var(--green-dim) !important; }
+a:hover, a:focus { color: var(--green) !important; }
+
+/* 7. Текст, выделение, скроллбар. */
+body, .content, .note-content, .markdown-preview-view { color: var(--text) !important; }
+::selection { background: var(--green); color:#000; }
+::-webkit-scrollbar { width:10px; }
+::-webkit-scrollbar-track { background:#050505; }
+::-webkit-scrollbar-thumb { background:#1e2a1e; border-radius:5px; }
